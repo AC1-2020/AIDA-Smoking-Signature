@@ -11,3 +11,12 @@ Mapping smoking associated transcriptomic changes in 588 PBMCs across asians
 2. Non-Zero Cell Detection: Computes module scores (`Seurat::AddModuleScore`, `ctrl = 30`) on the `RNA` assay and isolates cells with $>0$ normalized expression in $\ge 1$ gene per module to prevent single-cell zero-inflation from collapsing score distributions.
 3. Donor-Level 3-Way Regression: Averages non-zero cell scores per donor (`DCP_ID`) and fits multivariable linear models (`Mean_Score ~ past_present + Age + Sex + Ethnicity + Batch`) across Current vs. Never, Former vs. Never, and Current vs. Former contrasts with Benjamini–Hochberg FDR correction.
 4. outputs: Generates sparsity/scale metrics (`Table1`), regression statistics (`Table2`), non-zero violin/boxplots, 3-way forest plots, and zero-masked split UMAPs.
+
+## Composition-Aware Differential Expression Sensitivity (`edgeR` CADE / CADE-ILR)
+
+`Run_CADE_edgeR_Composition_Sensitivity.R` implements the reference-free **Composition-Aware Differential Expression (CADE)** framework (Huang et al., *BMC Bioinformatics* 2026) using `edgeR` Negative Binomial Quasi-Likelihood GLMs (`glmQLFit` / `glmQLFTest`) on donor-level pseudobulk UMI counts ($N = 588$ Asian donors):
+
+1. **HCA-Curated Lineage Panels:** Computes softmax-normalized relative composition weights (**CADE-lite**) and orthonormal Helmert Isometric Log-Ratio balances (**CADE-ILR**) from 56 non-overlapping PBMC markers spanning 7 immune lineages (`CD8_Tcells`, `CD4_Tcells`, `NK_cells`, `B_cells`, `Monocytes`, `Dendritic`, `gdT_MAIT`).
+2. **Paired `edgeR` QL-GLMs & CCI:** Compares unadjusted (`~ past_present + Age + Sex + Ethnicity + Batch`) versus composition-adjusted (`+ Top-4 Weights/ILR` and `+ BMI`) models using rank-safe QR pruning (`limma::nonEstimable`) for nested batch/ethnicity levels, quantifying shift via the **Composition Confounding Index (CCI)**.
+3. **200-Iteration Marker-Dropout Bootstrap:** Randomly drops 20% of markers per lineage across 200 draws to verify stability (`Prob_Stable_0.2 >= 0.80`).
+4. **Outputs:** Exports `Supplementary_Table_CADE_edgeR_Composition_Sensitivity.csv` and four vector PDFs (`Fig1_Master_3Panel`, `Fig2_Raw_vs_ILR_Quadrant`, `Fig3_Covariate_Robustness_Heatmap`, `Fig4_Lineage_Weights_QC`).
