@@ -1,7 +1,13 @@
 # AIDA-Smoking-Signature
 Mapping smoking associated transcriptomic changes in 588 PBMCs across asians
 
+## Cohort Reconciliation & Demographic Summary (`Supplementary Table 1`)
 
+`Run_Donor_Matrix.R` audits participant attrition from the raw AIDA v2 donor metadata and generates the stratified demographic summary matrix:
+
+1. **Cohort Attrition Audit:** Deduplicates raw metadata records ($669 \rightarrow 625$ unique `DCP_ID` donors), removes non-Asian European/Caucasian reference controls ($n = 6 \rightarrow 619$), and excludes donors lacking valid smoking classifications ($n = 31 \rightarrow 588$ Asian donors).
+2. **Stratified Age & Sex Summary:** Computes donor counts, smoking-tier age distributions ($\text{Mean} \pm \text{SD}$ for Current, Former, and Never smokers), overall age, and sex ratios (`% Male`) across all 7 national/ethnic populations (India, Japan, Singapore Chinese, Singapore Indian, Singapore Malay, South Korea, and Thailand).
+3. **Subcohort Structure:** Explicitly documents the Thai cohort ($n = 59$: $0$ Current, $2$ Former, $57$ Never smokers), clarifying why smoking-interaction models operate across the 5 populations with active smokers ($n = 82$ Current smokers total).
 
 ## Non-Zero Module Scoring & Donor-Level Regression (`Annotation_Level1`)
 
