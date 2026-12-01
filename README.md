@@ -20,3 +20,12 @@ Mapping smoking associated transcriptomic changes in 588 PBMCs across asians
 2. **Paired `edgeR` QL-GLMs & CCI:** Compares unadjusted (`~ past_present + Age + Sex + Ethnicity + Batch`) versus composition-adjusted (`+ Top-4 Weights/ILR` and `+ BMI`) models using rank-safe QR pruning (`limma::nonEstimable`) for nested batch/ethnicity levels, quantifying shift via the **Composition Confounding Index (CCI)**.
 3. **200-Iteration Marker-Dropout Bootstrap:** Randomly drops 20% of markers per lineage across 200 draws to verify stability (`Prob_Stable_0.2 >= 0.80`).
 4. **Outputs:** Exports `Supplementary_Table_CADE_edgeR_Composition_Sensitivity.csv` and four vector PDFs (`Fig1_Master_3Panel`, `Fig2_Raw_vs_ILR_Quadrant`, `Fig3_Covariate_Robustness_Heatmap`, `Fig4_Lineage_Weights_QC`).
+
+## Sub-Lineage Module Sparsity, Scale & 3-Way Standardized Effects (`Annotation_Level3` & `Annotation_Level4`)
+
+`Address_Reviewer3_3WayContrasts_Sparsity_Scale_Effects.R` evaluates single-cell expression sparsity, score dispersion, and donor-level smoking effect sizes across fine-grained immune subsets (`Annotation_Level3` and `Annotation_Level4`, $N = 588$ Asian donors):
+
+1. **Sub-Lineage Density Filtering:** Requires $\ge 70$ cells per donor within each evaluated subset and $\ge 5$ qualifying donors in each smoking tier (`Never`, `Former`, `Current`).
+2. **Sparsity & Scale Metrics:** Computes per-subset detection rates (`% cells with >=1 module gene > 0` and `% cells with AddModuleScore > 0`) alongside single-cell scale/variance (`Min`, `Max`, `Mean`, `SD`, `Median`, `IQR`).
+3. **Donor-Level 3-Way Regression:** Averages single-cell module scores per donor (`DCP_ID`) and fits covariate-adjusted OLS models (`Score ~ past_present + Age + Sex + Ethnicity + Batch`) across **Current vs. Never**, **Former vs. Never**, and **Current vs. Former**, reporting raw $\beta$ [95% CI], variance-standardized effect sizes ($\beta / \text{SD}_{\text{donor}}$), and contrast-stratified Benjamini–Hochberg FDR.
+4. **Outputs:** Exports `Supplementary_Table_ModuleScore_3Way_Sparsity_Scale_Effects.csv` and dual-panel diagnostic PDFs (`Figure_Reviewer3_3Way_Sparsity_and_StdEffects_L3.pdf` and `_L4.pdf`).
