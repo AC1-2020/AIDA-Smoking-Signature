@@ -28,40 +28,6 @@ Raw AIDA v2 Metadata & Seurat Object (N = 669 batch records; 625 unique donors)
 └─► Reference-free CADE-lite & CADE-ILR edgeR QL-GLMs + 200x marker-dropout bootstrap
 
 
-```markdown
-# AIDA-Smoking-Signature
-
-Single-cell transcriptomic analysis of **1.23 million PBMCs across 588 Asian donors** from the Asian Immune Diversity Atlas (AIDA v2) mapping smoking-associated immune remodeling, cell-state shifts, and cessation dynamics across Current, Former, and Never smokers.
-
----
-
-## Analytical Workflow
-
-
-```
-
-Raw AIDA v2 Metadata & Seurat Object (N = 669 batch records; 625 unique donors)
-│
-├─► [1] Cohort QC & Demographic Reconciliation (Run_Donor_Matrix.R)
-│        └─► Exclude European controls (n = 6) & missing smoking status (n = 31)
-│            └─► Final Cohort: N = 588 Asian donors (1,234,859 clean PBMCs)
-│
-├─► [2] Compositional & Interaction Modeling (Run_Smoking_Ethnicity_Interaction_ANCOVA.R)
-│        └─► Tiered Type-III ANCOVA testing Smoking × Ethnicity across Annotation_Level3
-│
-├─► [3] Lineage-Level Non-Zero Module Scoring (Run_AIDA_L1_NonZero_Module_Regression_and_Plots.R)
-│        └─► Donor-level 3-way regression across Annotation_Level1 compartments
-│
-├─► [4] Sub-Lineage Sparsity & Standardized Effects (Address_Reviewer3_3WayContrasts_Sparsity_Scale_Effects.R)
-│        └─► Single-cell detection sparsity, scale variance & 3-way regressions (Level 3 & Level 4)
-│
-├─► [5] Pseudobulk Differential Expression & GSEA (Run_Pseudobulk_DEG_and_GO_GSEA_AllLineages.R)
-│        └─► Donor-level edgeR NB-GLM DEGs & symbol-based GO-BP GSEA across B, CD4T, CD8T, NK, Myeloid
-│
-└─► [6] Composition-Aware Sensitivity Analysis (Run_CADE_edgeR_Composition_Sensitivity.R)
-└─► Reference-free CADE-lite & CADE-ILR edgeR QL-GLMs + 200x marker-dropout bootstrap
-
-```
 
 ---
 
